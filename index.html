@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Madam Ji ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:
+    linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Georgia','Times New Roman',serif;
+}
+
+/* 🌱 GROWING FLOWERS */
+.bloom{
+  position:absolute;
+  bottom:-120px;
+  font-size:48px;
+  animation: grow 6s ease-in-out infinite;
+  opacity:0;
+  pointer-events:none;
+  z-index:1;
+}
+@keyframes grow{
+  0%{ transform:translateY(0) scale(0); opacity:0; }
+  40%{ opacity:1; }
+  70%{ transform:translateY(-180px) scale(1.2); opacity:1; }
+  100%{ transform:translateY(-260px) scale(1.3); opacity:0; }
+}
+
+/* 🤍 CARD */
+.card{
+  background:rgba(255,255,255,.95);
+  width:94%;
+  max-width:520px;
+  padding:55px 35px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.4);
+  position:relative;
+  z-index:5;
+}
+
+h1{
+  color:#9b111e;
+  font-size:2.2rem;
+  margin-bottom:35px;
+}
+
+button{
+  padding:16px 34px;
+  border:none;
+  border-radius:45px;
+  font-size:1.1rem;
+  cursor:pointer;
+  margin:12px;
+}
+
+#yes{ background:#b11226; color:#fff; }
+#no{
+  background:#777;
+  color:#fff;
+  position:absolute;
+}
+
+.yes-text{
+  color:#b11226;
+  font-size:2.8rem;
+  font-weight:700;
+}
+.yes-sub{
+  color:#7a0c16;
+  font-size:1.5rem;
+  margin-bottom:18px;
+}
+
+.baby{
+  width:180px;
+  margin:10px;
+  border-radius:18px;
+}
+
+/* 🌸 FLOWER RAIN */
+.flower{
+  position:absolute;
+  top:-40px;
+  font-size:26px;
+  animation: fall linear infinite;
+  pointer-events:none;
+}
+@keyframes fall{
+  from{ transform:translateY(0) rotate(0deg); opacity:1; }
+  to{ transform:translateY(120vh) rotate(360deg); opacity:.3; }
+}
+
+/* ❤️ HEARTS */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:24px;
+  animation: rise linear infinite;
+  pointer-events:none;
+}
+@keyframes rise{
+  from{ transform:translateY(0) scale(1); opacity:1; }
+  to{ transform:translateY(-120vh) scale(1.5); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Will you go on a date with me, Madam Ji? 🙈❤️</h1>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 🙄</button>
+</div>
+
+<!-- 🔊 SOUNDS -->
+<audio id="auchh" src="https://www.soundjay.com/human/ouch-1.mp3"></audio>
+
+<!-- ✅ HAPI HAPI HAPI SOUND -->
+<audio id="yesSound" src="https://www.myinstants.com/media/sounds/hapi-hapi-hapi.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn  = document.getElementById("no");
+const card   = document.getElementById("card");
+const auchh  = document.getElementById("auchh");
+const yesSound = document.getElementById("yesSound");
+
+/* 😈 NO = bhagna */
+function moveNo(){
+  auchh.currentTime = 0;
+  auchh.play();
+  noBtn.style.left = Math.random()*(innerWidth-140)+"px";
+  noBtn.style.top  = Math.random()*(innerHeight-80)+"px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+/* 🌸 FLOWER RAIN */
+const flowers=["🌸","🌺","🌹","🌷","💮"];
+setInterval(()=>{
+  const f=document.createElement("div");
+  f.className="flower";
+  f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=(20+Math.random()*20)+"px";
+  f.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),14000);
+},250);
+
+/* 🌱 GROWING FLOWERS */
+setInterval(()=>{
+  const b=document.createElement("div");
+  b.className="bloom";
+  b.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  b.style.left=Math.random()*100+"vw";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),9000);
+},800);
+
+/* 💖 YES MAGIC + SOUND */
+yesBtn.addEventListener("click",()=>{
+  yesSound.currentTime = 0;
+  yesSound.play();   // 🔊 HAPI HAPI HAPI 🔥
+
+  card.innerHTML=`
+    <p class="yes-text">Yayyyy!! 🥰🌹</p>
+    <p class="yes-sub">Best decision ever 💕</p>
+    <img class={
+  width:240px;
+}  src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHlja3NrZjVhdzV3azl2OHViNXltM3dpeDhqNzFiMzVvdWZzczlhOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oFzmq0tXV2tYMbWfe/giphy.gif">
+  `;
+
+  for(let i=0;i<40;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  }
+});
+</script>
+
+</body>
+</html>
